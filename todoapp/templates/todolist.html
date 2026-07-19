@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{%block header%}
+
+    <br> <br>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        {% if messages %}
+    {%for message in messages%}
+    <br>
+<div id="alert-5" class="flex bg-gray-300 sm:items-center p-4 text-sm text-heading rounded-base bg-neutral-secondary-medium" role="alert">
+  <div class="ms-3 text-md text-bold font-medium ">
+    {{message}}
+  </div>
+  <button type="submit" onclick="document.getElementById('alert-5').remove()" class="ms-auto -mx-1.5 -my-1.5 rounded focus:ring-2 focus:ring-neutral-tertiary p-1.5 hover:bg-neutral-tertiary-medium inline-flex items-center justify-center h-8 w-8 shrink-0 shrink-0" data-dismiss-target="#alert-5" aria-label="Close">
+    <span class="sr-only">Dismiss</span>
+      <svg class="w-4 h-4" aria-hidden="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
+  </button>
+</div>
+    
+    {%endfor%}
+    {%endif%}
+    <form action="" method="post">
+            {%csrf_token%}
+
+            <div class="flex items-center border-indigo-500 border-2 rounded-lg">
+              <input type="text" name="task" placeholder="Any Task.....?" class="block min-w-0 grow bg-transparent py-1.5 pr-3 pl-1 text-dark font-bold text-lg placeholder:text-dark-500 focus:outline-none lg:text-sm/6" />
+            </div>
+            <br>
+            <button type="submit" class="text-white bg-gray-800 box-border border border-transparent hover:bg-success-strong focus:ring-4 focus:ring-success-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Add Task</button>
+
+          </div>
+        </div>
+    </form>
+        <br>
+    
+<div class="container mx-auto pb-10 px-4 sm:px-6 lg:px-8">
+<div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+    <table class="w-full text-md text-left rtl:text-right text-body ">
+        <thead class="text-lg text-body bg-gray-600 border-b border-default-medium">
+            
+           <tr>
+                <th scope="col" class="p-4">
+                    <div class="flex items-center">
+                    </div>
+                </th>
+                <th scope="col" class="px-6 py-3 font-large">
+                    Task
+                </th>
+                <th scope="col" class="px-6 py-3 font-large">
+                    Status
+                </th>
+                <th scope="col" class="px-6 py-3 font-large">
+                    Edit
+                </th>
+                <th scope="col" class="px-6 py-3 font-large">
+                    Delete
+                </th>
+            </tr>
+        </thead>
+        
+        {%for tasks in task%}
+        {% if tasks.is_completed%}
+        <tbody>
+            
+            <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium bg-green-200">
+                <td class="w-4 p-4">
+                    
+                </td>
+                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
+                {{tasks.task}}
+                </th>
+                
+                <td class="px-6 py-4 ">
+                   <a href="{% url 'pending_task' tasks.id%}"><button type="submit" class="text-white bg-gray-800 box-border border border-transparent hover:bg-success-strong focus:ring-4 focus:ring-success-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">UnDone | NotCompleted</button></a>
+                </td>
+                <td class="px-6 py-4">
+                    <button type="submit" class="text-white bg-gray-800 box-border border border-transparent hover:bg-success-strong focus:ring-4 focus:ring-success-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"><a href="{% url 'edit_task' tasks.id %}">
+                    Edit
+                    </a></button>
+                </td>
+                <td class="px-6 py-4">
+                    <button type="submit" class="text-white bg-gray-800 box-border border border-transparent hover:bg-success-strong focus:ring-4 focus:ring-success-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"><a href="{% url 'delete_task' tasks.id %}">
+                    Delete
+                    </a></button>
+                </td>
+            </tr>
+            {%else%}
+            <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium ">
+                <td class="w-4 p-4">
+                    
+                </td>
+                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
+                {{tasks.task}}
+                </th>
+                
+                <td class="px-6 py-4 ">
+                     <a href="{% url 'complete_task' tasks.id%}"><button type="submit" class="text-white bg-gray-800 box-border border border-transparent hover:bg-success-strong focus:ring-4 focus:ring-success-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Done | Completed</button></a>
+
+                </td>
+                <td class="px-6 py-4">
+                    <button type="submit" class="text-white bg-gray-800 box-border border border-transparent hover:bg-success-strong focus:ring-4 focus:ring-success-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"><a href="{% url 'edit_task' tasks.id %}">
+                    Edit
+                    </a></button>
+                </td>
+                <td class="px-6 py-4">
+                     <button type="submit" class="text-white bg-gray-800 box-border border border-transparent hover:bg-success-strong focus:ring-4 focus:ring-success-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"><a href="{% url 'delete_task' tasks.id %}">
+                    Delete
+                    </a></button>
+
+                    
+                </td>
+            </tr>
+            
+           
+        </tbody>
+        {%endif%}
+        {%endfor%}
+        
+    </table>
+</div>
+</div>
+</div>
+
+{% endblock header %}
